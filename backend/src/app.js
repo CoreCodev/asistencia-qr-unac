@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import express from 'express';
 import cors from 'cors';
 import { env } from './config/env.js';
@@ -25,6 +26,11 @@ export async function createApp() {
   app.use('/api/salones', createSalonesRoutes(createSalonesController(service)));
   app.use('/api/asistencias', createAsistenciasRoutes(createAsistenciasController(service)));
   app.use('/api/reporte', createReporteRoutes(createReporteController(service)));
+
+  // Frontend compilado (cd frontend && npm run build); rutas que no son /api caen en la SPA.
+  const dist = fileURLToPath(new URL('../../frontend/dist/', import.meta.url));
+  app.use(express.static(dist));
+  app.get(/^\/(?!api(\/|$))/, (_req, res) => res.sendFile('index.html', { root: dist }));
 
   // eslint-disable-next-line no-unused-vars
   app.use((err, _req, res, _next) => {

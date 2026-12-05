@@ -87,6 +87,10 @@
     {
       "id": "SL01LA45",
       "nombre": "Aula SL01LA45"
+    },
+    {
+      "id": "DEMO",
+      "nombre": "Aula DEMO (abierta todo el día)"
     }
   ],
   "cursos": [
@@ -494,6 +498,13 @@
       "nombre": "PROYECTO DE SISTEMAS",
       "codigo": "SOP917",
       "plan": "2019*",
+      "docente": ""
+    },
+    {
+      "id": "DEMO101",
+      "nombre": "CURSO DEMO",
+      "codigo": "DEMO101",
+      "plan": "",
       "docente": ""
     }
   ],
@@ -1982,6 +1993,69 @@
       "tipo": "P",
       "id": "H165",
       "cursoId": "SOP019-2019*"
+    },
+    {
+      "salonId": "DEMO",
+      "diaSemana": 0,
+      "horaInicio": "00:00",
+      "horaFin": "23:59",
+      "tipo": "T",
+      "id": "HDEMO0",
+      "cursoId": "DEMO101"
+    },
+    {
+      "salonId": "DEMO",
+      "diaSemana": 1,
+      "horaInicio": "00:00",
+      "horaFin": "23:59",
+      "tipo": "T",
+      "id": "HDEMO1",
+      "cursoId": "DEMO101"
+    },
+    {
+      "salonId": "DEMO",
+      "diaSemana": 2,
+      "horaInicio": "00:00",
+      "horaFin": "23:59",
+      "tipo": "T",
+      "id": "HDEMO2",
+      "cursoId": "DEMO101"
+    },
+    {
+      "salonId": "DEMO",
+      "diaSemana": 3,
+      "horaInicio": "00:00",
+      "horaFin": "23:59",
+      "tipo": "T",
+      "id": "HDEMO3",
+      "cursoId": "DEMO101"
+    },
+    {
+      "salonId": "DEMO",
+      "diaSemana": 4,
+      "horaInicio": "00:00",
+      "horaFin": "23:59",
+      "tipo": "T",
+      "id": "HDEMO4",
+      "cursoId": "DEMO101"
+    },
+    {
+      "salonId": "DEMO",
+      "diaSemana": 5,
+      "horaInicio": "00:00",
+      "horaFin": "23:59",
+      "tipo": "T",
+      "id": "HDEMO5",
+      "cursoId": "DEMO101"
+    },
+    {
+      "salonId": "DEMO",
+      "diaSemana": 6,
+      "horaInicio": "00:00",
+      "horaFin": "23:59",
+      "tipo": "T",
+      "id": "HDEMO6",
+      "cursoId": "DEMO101"
     }
   ],
   "_nota": "Programacion Horaria 2026B (UNAC - FIIS) parseada del PDF de Downloads. Fase beta: seed en memoria. Postgres despues (backend/src/db/schema.sql).",
@@ -1996,6 +2070,11 @@
       "id": "ALU-002",
       "codigo": "20260002",
       "nombres": "Alumno Ejemplo"
+    },
+    {
+      "id": "ALU-DEMO",
+      "codigo": "20260000",
+      "nombres": "Alumno Demo"
     }
   ],
   "matriculas": [
@@ -2462,6 +2541,10 @@
     {
       "alumnoId": "ALU-002",
       "cursoId": "SOP917-2019*"
+    },
+    {
+      "alumnoId": "ALU-DEMO",
+      "cursoId": "DEMO101"
     }
   ]
 }
