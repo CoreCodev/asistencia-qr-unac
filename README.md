@@ -7,6 +7,7 @@ Sistema de asistencia con QR para la UNAC, Facultad de Ingeniería de Sistemas e
 **Demo en vivo:** (próximamente)
 
 1. Abre la demo en la computadora (`/?salon=DEMO`): es la pantalla del aula `DEMO` (con clase todo el día, todos los días). Acepta el permiso de ubicación: esa posición queda guardada como la ubicación del aula.
+   La demo es compartida: si otra persona abre la pantalla de `DEMO` en otro lugar, la ubicación del aula pasa a ser la suya. En las aulas reales solo el profesor puede fijarla, abriendo la pantalla con `?salon=ID&token=CLAVE` (la clave es la variable `TOKEN_PROFESOR` del servidor).
 2. Escanea el QR con el celular (o abre `/alumno?salon=DEMO`), acepta el permiso de ubicación y marca asistencia con el código **`20260000`**.
 3. En unos segundos la asistencia aparece en la pantalla del aula. Si marcas lejos del aula (o sin permitir la ubicación), queda registrada como rechazada con el motivo.
 

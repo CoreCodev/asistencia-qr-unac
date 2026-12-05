@@ -75,6 +75,7 @@ export default class PantallaQrComponent extends Component {
       const salon = await this.api.guardarUbicacion(
         id,
         await obtenerUbicacion(),
+        new URL(window.location.href).searchParams.get('token') ?? '',
       );
       if (id !== this.salonId) return;
       this.estadoUbicacion = `Ubicación del aula registrada (±${Math.round(salon.precision ?? 0)} m). Solo se aceptan alumnos cerca de aquí.`;

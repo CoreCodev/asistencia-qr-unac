@@ -18,4 +18,6 @@ export const env = {
   databaseUrl: process.env.DATABASE_URL ?? '',
   seedPath: process.env.SEED_PATH ?? '',
   umbralMetros: numero('UMBRAL_METROS', 100),
+  // Clave del profesor para fijar la ubicación de un aula (el aula DEMO no la pide).
+  tokenProfesor: process.env.TOKEN_PROFESOR ?? '',
 };
