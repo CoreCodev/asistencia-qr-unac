@@ -5,6 +5,7 @@ export function createSalonesRoutes(controller) {
   r.get('/', controller.listar);
   r.get('/:id', controller.obtener);
   r.get('/:id/asistencias', controller.asistencias);
+  r.post('/:id/ubicacion', controller.ubicacion);
   return r;
 }
 

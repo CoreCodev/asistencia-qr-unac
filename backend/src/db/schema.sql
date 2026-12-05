@@ -5,8 +5,9 @@
 CREATE TABLE IF NOT EXISTS salones (
   id        TEXT PRIMARY KEY,
   nombre    TEXT NOT NULL,
-  latitud   DOUBLE PRECISION,
-  longitud  DOUBLE PRECISION
+  latitud     DOUBLE PRECISION,
+  longitud    DOUBLE PRECISION,
+  precision_m DOUBLE PRECISION -- precisión del GPS al registrar la ubicación
 );
 
 CREATE TABLE IF NOT EXISTS cursos (

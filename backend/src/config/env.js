@@ -17,5 +17,5 @@ export const env = {
   repo: (process.env.REPO ?? 'memory').toLowerCase(),
   databaseUrl: process.env.DATABASE_URL ?? '',
   seedPath: process.env.SEED_PATH ?? '',
-  umbralMetros: numero('UMBRAL_METROS', 150),
+  umbralMetros: numero('UMBRAL_METROS', 100),
 };

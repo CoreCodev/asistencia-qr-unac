@@ -4,6 +4,7 @@ import { action } from '@ember/object';
 import { service } from '@ember/service';
 import { on } from '@ember/modifier';
 import QRCode from 'qrcode';
+import { obtenerUbicacion } from 'frontend/utils/ubicacion';
 import AsistenciasVivo from 'frontend/components/asistencias-vivo';
 
 const DIAS = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
@@ -18,6 +19,7 @@ export default class PantallaQrComponent extends Component {
   @tracked cargando = true;
   @tracked qr = null;
   @tracked mostrandoAvisoRed = false;
+  @tracked estadoUbicacion = '';
 
   constructor() {
     super(...arguments);
@@ -56,12 +58,29 @@ export default class PantallaQrComponent extends Component {
       const url = new URL(window.location.href);
       url.searchParams.set('salon', id);
       window.history.replaceState({}, '', url);
+      this.registrarUbicacion(id);
     } catch (e) {
       this.errorMsg = e.message;
       this.datos = null;
       this.qr = null;
     } finally {
       this.cargando = false;
+    }
+  }
+
+  // La pantalla del profesor está en el aula: su posición pasa a ser la del aula.
+  async registrarUbicacion(id) {
+    this.estadoUbicacion = 'Obteniendo la ubicación del aula…';
+    try {
+      const salon = await this.api.guardarUbicacion(
+        id,
+        await obtenerUbicacion(),
+      );
+      if (id !== this.salonId) return;
+      this.estadoUbicacion = `Ubicación del aula registrada (±${Math.round(salon.precision ?? 0)} m). Solo se aceptan alumnos cerca de aquí.`;
+    } catch (e) {
+      if (id !== this.salonId) return;
+      this.estadoUbicacion = `No se registró la ubicación del aula: ${e.message}`;
     }
   }
 
@@ -127,6 +146,9 @@ export default class PantallaQrComponent extends Component {
                 <p class="muted">Sin clase en este momento.</p>
               {{/if}}
               <p><small>{{this.qrUrl}}</small></p>
+              {{#if this.estadoUbicacion}}
+                <p class="muted"><small>{{this.estadoUbicacion}}</small></p>
+              {{/if}}
               <p class="muted">
                 Los alumnos escanean este código desde su celular para marcar
                 asistencia.

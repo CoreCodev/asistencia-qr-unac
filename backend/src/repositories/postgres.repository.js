@@ -10,13 +10,20 @@ function noDb() {
 export function createPostgresRepository() {
   return {
     async listarSalones() {
-      // SELECT id, nombre, latitud, longitud FROM salones ORDER BY id
+      // SELECT id, nombre, latitud, longitud, precision_m AS precision FROM salones ORDER BY id
       getPool();
       return noDb();
     },
 
     async getSalon() {
-      // SELECT id, nombre, latitud, longitud FROM salones WHERE id = $1
+      // SELECT id, nombre, latitud, longitud, precision_m AS precision FROM salones WHERE id = $1
+      getPool();
+      return noDb();
+    },
+
+    async actualizarUbicacionSalon() {
+      // UPDATE salones SET latitud = $2, longitud = $3, precision_m = $4 WHERE id = $1
+      //  RETURNING id, nombre, latitud, longitud, precision_m AS precision
       getPool();
       return noDb();
     },

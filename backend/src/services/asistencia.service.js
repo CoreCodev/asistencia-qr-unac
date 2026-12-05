@@ -1,5 +1,5 @@
 import { env } from '../config/env.js';
-import { horarioVigente, validarAsistencia } from './validacion.service.js';
+import { horaLima, horarioVigente, ubicacionValida, validarAsistencia } from './validacion.service.js';
 
 function httpError(status, message) {
   const e = new Error(message);
@@ -7,10 +7,9 @@ function httpError(status, message) {
   return e;
 }
 
+// shortcut: Lima es UTC-5 fijo (sin horario de verano desde 1994); usar una librería de zonas si cambia.
 function inicioDelDia(ahora = new Date()) {
-  const d = new Date(ahora);
-  d.setHours(0, 0, 0, 0);
-  return d.toISOString();
+  return new Date(`${horaLima(ahora).fecha}T00:00:00-05:00`).toISOString();
 }
 
 function ordenarCursos(a, b) {
@@ -95,6 +94,18 @@ export function createAsistenciaService(repo) {
         ubicacionLat: ubicacion?.lat ?? null,
         ubicacionLng: ubicacion?.lng ?? null,
       });
+    },
+
+    async guardarUbicacion(salonId, ubicacion) {
+      if (!ubicacionValida(ubicacion)) throw httpError(400, 'Ubicación inválida: se esperan lat y lng');
+      const precision = Number.isFinite(ubicacion.precision) ? ubicacion.precision : null;
+      const salon = await repo.actualizarUbicacionSalon(salonId, {
+        latitud: ubicacion.lat,
+        longitud: ubicacion.lng,
+        precision,
+      });
+      if (!salon) throw httpError(404, 'Salón no encontrado');
+      return salon;
     },
 
     async asistenciasHoy(salonId, ahora = new Date()) {

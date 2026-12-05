@@ -3,6 +3,7 @@ import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
 import { service } from '@ember/service';
 import { on } from '@ember/modifier';
+import { obtenerUbicacion } from 'frontend/utils/ubicacion';
 
 const CLAVE_CODIGO = 'asistenciaqr.codigo';
 const DIAS = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
@@ -15,6 +16,7 @@ export default class AlumnoFormComponent extends Component {
   @tracked codigo = '';
   @tracked resultado = null;
   @tracked errorMsg = '';
+  @tracked avisoGps = '';
   @tracked cargando = true;
   @tracked enviando = false;
 
@@ -75,12 +77,19 @@ export default class AlumnoFormComponent extends Component {
     event.preventDefault();
     this.enviando = true;
     this.errorMsg = '';
+    this.avisoGps = '';
     try {
       const codigo = this.codigo.trim();
+      // Sin ubicación se envía igual: el servidor decide si el aula la exige.
+      const ubicacion = await obtenerUbicacion().catch((e) => {
+        this.avisoGps = e.message;
+        return null;
+      });
       const resultado = await this.api.registrar({
         salonId: this.salon,
         cursoId: this.cursoId,
         codigoAlumno: codigo,
+        ubicacion,
       });
       localStorage.setItem(CLAVE_CODIGO, codigo);
       this.resultado = resultado;
@@ -128,7 +137,13 @@ export default class AlumnoFormComponent extends Component {
           <button type="submit" disabled={{this.enviando}}>
             {{if this.enviando "Registrando…" "Marcar asistencia"}}
           </button>
+          <p class="muted"><small>Se pedirá tu ubicación para comprobar que
+              estás en el aula.</small></p>
         </form>
+
+        {{#if this.avisoGps}}
+          <p class="aviso">{{this.avisoGps}}</p>
+        {{/if}}
 
         {{#if this.errorMsg}}
           <p class="error">{{this.errorMsg}}</p>

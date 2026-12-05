@@ -30,6 +30,17 @@ export default class ApiService extends Service {
     ).then((r) => this.#json(r));
   }
 
+  guardarUbicacion(salonId, ubicacion) {
+    return fetch(
+      `${this.host}/api/salones/${encodeURIComponent(salonId)}/ubicacion`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(ubicacion),
+      },
+    ).then((r) => this.#json(r));
+  }
+
   registrar({ salonId, cursoId, codigoAlumno, ubicacion }) {
     return fetch(`${this.host}/api/asistencias`, {
       method: 'POST',

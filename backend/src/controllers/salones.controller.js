@@ -25,5 +25,13 @@ export function createSalonesController(service) {
         return next(e);
       }
     },
+
+    async ubicacion(req, res, next) {
+      try {
+        return res.json(await service.guardarUbicacion(req.params.id, req.body ?? {}));
+      } catch (e) {
+        return next(e);
+      }
+    },
   };
 }

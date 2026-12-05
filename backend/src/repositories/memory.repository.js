@@ -22,6 +22,13 @@ export function createMemoryRepository(seed = {}) {
       return state.salones.get(id) ?? null;
     },
 
+    async actualizarUbicacionSalon(id, { latitud, longitud, precision }) {
+      const salon = state.salones.get(id);
+      if (!salon) return null;
+      Object.assign(salon, { latitud, longitud, precision });
+      return salon;
+    },
+
     async getCurso(id) {
       return state.cursos.get(id) ?? null;
     },
