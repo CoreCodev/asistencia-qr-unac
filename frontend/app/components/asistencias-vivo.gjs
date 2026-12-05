@@ -62,9 +62,8 @@ export default class AsistenciasVivoComponent extends Component {
     });
   }
 
-  esReciente(id) {
-    return this.recientes.has(id);
-  }
+  // Función flecha: el template la llama como helper y necesita `this`.
+  esReciente = (id) => this.recientes.has(id);
 
   motivo(f) {
     return f.motivos?.[0] ?? '';
