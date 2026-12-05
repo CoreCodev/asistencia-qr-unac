@@ -57,6 +57,10 @@ export default class PantallaQrComponent extends Component {
       this.qr = await QRCode.toDataURL(this.qrUrl, { width: 320, margin: 1 });
       const url = new URL(window.location.href);
       url.searchParams.set('salon', id);
+      // La clave del profesor no se queda en la barra de direcciones ni en el historial.
+      const token = url.searchParams.get('token');
+      if (token) sessionStorage.setItem('tokenProfesor', token);
+      url.searchParams.delete('token');
       window.history.replaceState({}, '', url);
       this.registrarUbicacion(id);
     } catch (e) {
@@ -75,7 +79,7 @@ export default class PantallaQrComponent extends Component {
       const salon = await this.api.guardarUbicacion(
         id,
         await obtenerUbicacion(),
-        new URL(window.location.href).searchParams.get('token') ?? '',
+        sessionStorage.getItem('tokenProfesor') ?? '',
       );
       if (id !== this.salonId) return;
       this.estadoUbicacion = `Ubicación del aula registrada (±${Math.round(salon.precision ?? 0)} m). Solo se aceptan alumnos cerca de aquí.`;
